@@ -786,18 +786,25 @@
             </div>
 
             <div class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/40 flex flex-col gap-gutter-md">
-              <div class="flex items-start gap-gutter-md">
+              <a href="https://wa.me/6285664975099?text=Halo%20Spekpas%20Komputer%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener" class="flex items-start gap-gutter-md group">
                 <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">chat</span>
                 <div>
-                  <p class="font-title text-title-md text-light-on-surface">WhatsApp Konsultasi Langsung</p>
-                  <p class="font-mono text-body-md text-light-on-surface-variant">+62 812-9000-4410</p>
+                  <p class="font-title text-title-md text-light-on-surface group-hover:underline">WhatsApp Konsultasi Langsung</p>
+                  <p class="font-mono text-body-md text-light-on-surface-variant">0856-6497-5099</p>
                 </div>
-              </div>
+              </a>
+              <a href="mailto:ariandila1234@gmail.com" class="flex items-start gap-gutter-md group">
+                <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">mail</span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface group-hover:underline">Email</p>
+                  <p class="font-mono text-body-md text-light-on-surface-variant break-all">ariandila1234@gmail.com</p>
+                </div>
+              </a>
               <div class="flex items-start gap-gutter-md">
                 <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">location_on</span>
                 <div>
                   <p class="font-title text-title-md text-light-on-surface">Studio Spekpas Komputer</p>
-                  <p class="font-body text-body-md text-light-on-surface-variant">Jl. Kemang Timur Raya No. 28, Jakarta Selatan • Senin–Sabtu 10.00–20.00</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Jl. Pulau Singkep 7, Gang Tiga, Perumahan Villa Sutera Blok B4, Sukabumi, Bandar Lampung</p>
                 </div>
               </div>
             </div>
@@ -968,10 +975,24 @@
         });
       });
 
-      // 4. Contact Form Submit Feedback
+      // 4. Contact Form Submit -> Send via WhatsApp
+      const WA_NUMBER = '6285664975099';
       document.getElementById('contact-form').addEventListener('submit', (e) => {
         e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const wa = document.getElementById('contact-wa').value.trim();
+        const service = contactService.value.trim();
+        const notes = contactNotes.value.trim();
+        const lines = [
+          'Halo Spekpas Komputer, saya ' + name + '.',
+          'Nomor WhatsApp: ' + wa,
+          service ? 'Kebutuhan: ' + service : '',
+          notes ? 'Detail: ' + notes : ''
+        ].filter(Boolean);
+        const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+        window.open(url, '_blank', 'noopener');
         const statusEl = document.getElementById('contact-status');
+        statusEl.textContent = 'Membuka WhatsApp... Jika tidak terbuka, chat ke wa.me/' + WA_NUMBER + ' atau email ariandila1234@gmail.com.';
         statusEl.classList.remove('hidden');
       });
 
