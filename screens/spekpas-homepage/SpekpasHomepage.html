@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spekpas Komputer — Rakit Suka-Suka, Sesuai Kebutuhan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details > summary::-webkit-details-marker { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Frosted-Glass Navigation (Apple-style) -->
+    <header class="sticky top-0 z-50 bg-light-surface/80 backdrop-blur-xl border-b border-light-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md py-1">
+          <!-- SP Microchip Logo Mark -->
+          <svg viewBox="0 0 40 40" class="w-9 h-9 shrink-0 text-light-primary" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="14" y1="3" x2="14" y2="7"/><line x1="18" y1="3" x2="18" y2="7"/><line x1="22" y1="3" x2="22" y2="7"/><line x1="26" y1="3" x2="26" y2="7"/>
+              <line x1="14" y1="33" x2="14" y2="37"/><line x1="18" y1="33" x2="18" y2="37"/><line x1="22" y1="33" x2="22" y2="37"/><line x1="26" y1="33" x2="26" y2="37"/>
+              <line x1="3" y1="14" x2="7" y2="14"/><line x1="3" y1="18" x2="7" y2="18"/><line x1="3" y1="22" x2="7" y2="22"/><line x1="3" y1="26" x2="7" y2="26"/>
+              <line x1="33" y1="14" x2="37" y2="14"/><line x1="33" y1="18" x2="37" y2="18"/><line x1="33" y1="22" x2="37" y2="22"/><line x1="33" y1="26" x2="37" y2="26"/>
+            </g>
+            <rect x="8" y="8" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <rect x="10.5" y="10.5" width="19" height="19" rx="2.5" fill="currentColor"/>
+            <text x="20" y="23.5" text-anchor="middle" fill="#FFFFFF" font-family="Red Hat Text, sans-serif" font-weight="700" font-size="10.5" letter-spacing="0.5">SP</text>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-headline text-label-lg sm:text-title-md text-light-on-surface tracking-tight font-bold whitespace-nowrap">SPEKPAS <span class="text-light-primary">KOMPUTER</span></span>
+            <span class="hidden sm:block font-body text-label-sm text-light-on-surface-variant whitespace-nowrap">Rakit suka-suka, Sesuai Kebutuhan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#layanan" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-press-feedback py-2">Layanan</a>
+          <a href="#flash-deal" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-press-feedback py-2">Flash Deal</a>
+          <a href="#simulasi" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-press-feedback py-2">Simulasi Build</a>
+          <a href="#gallery" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-press-feedback py-2">Gallery</a>
+          <a href="#testimoni" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-press-feedback py-2">Testimoni</a>
+          <a href="#faq" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-press-feedback py-2">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href="#contact"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center shrink-0 whitespace-nowrap min-h-[44px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+          >
+            <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Konsultasi Gratis</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="pt-12 pb-16 md:pt-20 md:pb-24 px-page-margin">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span
+              data-component-id="badge-success"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container"
+            >
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Free Ongkir Rakit &amp; Service</span>
+            </span>
+          </div>
+
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Rakit dan rawat PC dengan presisi studio.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl mx-auto">
+              Dari custom build nol dengan konsultasi gratis, optimasi suhu &amp; performa, hingga pengadaan unit B2B. Rapi, teruji, dan bebas ongkos kirim.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <a
+              href="#simulasi"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mulai Simulasi Build</span>
+            </a>
+
+            <a
+              href="#layanan"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-3 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+            >
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Jelajahi Layanan</span>
+            </a>
+          </div>
+
+          <div class="w-full max-w-5xl mt-gutter-md rounded-xl overflow-hidden bg-light-surface-container-lowest shadow-sm border border-light-outline-variant/40">
+            <img
+              src="../../images/hero_custom_pc.jpg"
+              alt="Custom PC rakitan Spekpas Komputer dengan manajemen kabel presisi di meja studio minimalis"
+              class="w-full aspect-video object-cover"
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Katalog Layanan -->
+      <section id="layanan" class="py-16 md:py-24 px-page-margin bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+                Katalog Layanan Spekpas
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Setiap pengerjaan ditangani teknisi berpengalaman dengan standar airflow, kabel, dan thermal yang terukur.
+              </p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div role="tablist" aria-label="Filter kategori layanan" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-light-surface-container self-start">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-service-filter="all"
+                class="service-tab min-h-[44px] px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md transition-[background-color,color,transform] duration-press-feedback ease-press-feedback active:scale-[0.98]"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-service-filter="build"
+                class="service-tab min-h-[44px] px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-[background-color,color,transform] duration-press-feedback ease-press-feedback active:scale-[0.98]"
+              >
+                Rakit PC
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-service-filter="service"
+                class="service-tab min-h-[44px] px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-[background-color,color,transform] duration-press-feedback ease-press-feedback active:scale-[0.98]"
+              >
+                Service &amp; Tuning
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-service-filter="b2b"
+                class="service-tab min-h-[44px] px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-[background-color,color,transform] duration-press-feedback ease-press-feedback active:scale-[0.98]"
+              >
+                B2B
+              </button>
+            </div>
+          </div>
+
+          <!-- Free Ongkir Benefit Strip -->
+          <div class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-md text-light-on-surface">Benefit: Free Ongkir Penuh</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Gratis antar-jemput unit area Jabodetabek dan subsidi pengiriman aman berpacking kayu untuk seluruh Indonesia.
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-success shrink-0">Rp 0 Ongkir</span>
+          </div>
+
+          <!-- Service Grid (7 core services) -->
+          <div id="service-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- 1. Custom build dari 0 -->
+            <article data-category="build" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-spring-enter ease-spring-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary">
+                    <span class="material-symbols-outlined" aria-hidden="true">desktop_windows</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Free Consultation</span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Custom Build dari 0</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Konsultasi spesifikasi sesuai budget, pengadaan part bergaransi resmi, rakit presisi, hingga stress-test 24 jam.
+                  </p>
+                </header>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">Mulai Rp 350.000</span>
+                <a href="#contact" data-prefill="Custom Build dari 0" class="prefill-link font-label text-label-md text-light-primary hover:underline py-1">Pesan</a>
+              </div>
+            </article>
+
+            <!-- 2. Jasa rakit/build saja -->
+            <article data-category="build" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-spring-enter ease-spring-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary">
+                    <span class="material-symbols-outlined" aria-hidden="true">construction</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Jasa Rakit / Build Saja</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Sudah punya part sendiri? Serahkan perakitan, manajemen kabel bersih, update BIOS, dan instalasi driver ke tim kami.
+                  </p>
+                </header>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 250.000</span>
+                <a href="#contact" data-prefill="Jasa Rakit / Build Saja" class="prefill-link font-label text-label-md text-light-primary hover:underline py-1">Pesan</a>
+              </div>
+            </article>
+
+            <!-- 3. Tune-up & optimasi sistem -->
+            <article data-category="service" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-spring-enter ease-spring-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary">
+                    <span class="material-symbols-outlined" aria-hidden="true">speed</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Tune-up &amp; Optimasi Sistem</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Kalibrasi kurva kipas, XMP/EXPO RAM, latency tuning, dan pembersihan bottleneck OS untuk FPS lebih stabil.
+                  </p>
+                </header>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 175.000</span>
+                <a href="#contact" data-prefill="Tune-up & Optimasi Sistem" class="prefill-link font-label text-label-md text-light-primary hover:underline py-1">Pesan</a>
+              </div>
+            </article>
+
+            <!-- 4. Overclock & undervolt -->
+            <article data-category="service" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-spring-enter ease-spring-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary">
+                    <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Overclock &amp; Undervolt</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Tuning tegangan CPU/GPU agar suhu lebih dingin, daya lebih hemat, dan boost clock konsisten di bawah beban penuh.
+                  </p>
+                </header>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 225.000</span>
+                <a href="#contact" data-prefill="Overclock & Undervolt" class="prefill-link font-label text-label-md text-light-primary hover:underline py-1">Pesan</a>
+              </div>
+            </article>
+
+            <!-- 5. Instal ulang & Windows debloat -->
+            <article data-category="service" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-spring-enter ease-spring-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary">
+                    <span class="material-symbols-outlined" aria-hidden="true">deployed_code</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Instal Ulang &amp; Windows Debloat</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Clean install Windows bebas bloatware &amp; telemetri, lengkap dengan driver terbaru dan konfigurasi siap pakai.
+                  </p>
+                </header>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 125.000</span>
+                <a href="#contact" data-prefill="Instal Ulang & Windows Debloat" class="prefill-link font-label text-label-md text-light-primary hover:underline py-1">Pesan</a>
+              </div>
+            </article>
+
+            <!-- 6. Cleaning & repasta -->
+            <article data-category="service" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-spring-enter ease-spring-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary">
+                    <span class="material-symbols-outlined" aria-hidden="true">cleaning_services</span>
+                  </span>
+                </div>
+                <header class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Cleaning &amp; Repasta</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Pembersihan debu menyeluruh, penggantian thermal paste premium (PTM7950 / Kryonaut), dan cek kondisi thermal pad.
+                  </p>
+                </header>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 150.000</span>
+                <a href="#contact" data-prefill="Cleaning & Repasta" class="prefill-link font-label text-label-md text-light-primary hover:underline py-1">Pesan</a>
+              </div>
+            </article>
+
+            <!-- 7. Layanan B2B -->
+            <article data-category="b2b" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="service-card md:col-span-2 lg:col-span-3 bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg hover:-translate-y-0.5 transition-transform duration-spring-enter ease-spring-enter">
+              <div class="flex items-start gap-gutter-md max-w-2xl">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-primary shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">corporate_fare</span>
+                </span>
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-gutter-sm">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Layanan B2B (Business-to-Business Order)</h3>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Pengadaan PC workstation studio, kantor, lab, atau warnet modern dengan faktur pajak, SLA maintenance berkala, dan harga grosir.
+                  </p>
+                </div>
+              </div>
+              <a
+                href="#contact"
+                data-prefill="Layanan B2B (Pengadaan Kantor / Studio)"
+                class="prefill-link inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-3 rounded-full bg-light-on-surface text-light-surface hover:opacity-90 active:scale-[0.98] transition-[transform,opacity] duration-press-feedback ease-press-feedback shrink-0"
+              >
+                <span class="font-label text-label-md">Ajukan Penawaran B2B</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Limited Sale Offer (Flash Deal / Clearance) -->
+      <section id="flash-deal" class="py-16 md:py-24 px-page-margin">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-sm self-start">
+                <span
+                  data-component-id="badge-warning"
+                  data-component-type="badge"
+                  data-component-variant="warning"
+                  role="status"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary text-light-on-tertiary"
+                >
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">local_fire_department</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Limited Sale Offer</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
+                Flash Deal &amp; Clearance Stok Terbatas
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
+                Unit display, bundle part resmi, dan komponen clearance dengan harga khusus hingga stok habis.
+              </p>
+            </div>
+
+            <!-- Countdown -->
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant/40 self-start">
+              <span class="font-label text-label-md text-light-on-surface-variant">Berakhir dalam</span>
+              <span id="flash-countdown" class="font-mono text-title-md text-light-tertiary tabular-nums">08:42:19</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Deal 1 (Featured with image) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-light-outline-variant/40 flex flex-col justify-between">
+              <div>
+                <img src="../../images/flash_deal_gpu.jpg" alt="Paket komponen GPU RTX 4070 Super dan NVMe SSD clearance" class="w-full aspect-video object-cover">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-light-tertiary">Sisa 2 unit</span>
+                    <span class="font-label text-label-sm text-success">Free Ongkir</span>
+                  </div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">RTX 4070 Super + NVMe 1TB</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Unit BNIB segel distributor resmi. Cocok untuk upgrade atau dipasangkan dengan paket custom build.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/30">
+                <div class="flex flex-col">
+                  <span class="font-mono text-body-sm text-light-on-surface-variant line-through tabular-nums">Rp 11.200.000</span>
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">Rp 9.650.000</span>
+                </div>
+                <button type="button" data-deal="RTX 4070 Super + NVMe 1TB (Rp 9.650.000)" class="claim-deal-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Klaim Promo</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Deal 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-tertiary">Sisa 1 unit</span>
+                  <span class="font-label text-label-sm text-success">Siap Kirim</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Pre-Built Mini-ITX Creator</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Ryzen 7 7700, 32GB DDR5, RTX 4060 Ti 16GB dalam casing aluminium ringkas. Sudah di-undervolt &amp; Windows debloat.
+                </p>
+                <ul class="mt-gutter-xs flex flex-col gap-1 font-mono text-body-sm text-light-on-surface-variant">
+                  <li>• Garansi part resmi 3 tahun</li>
+                  <li>• Free jasa rakit &amp; stress test</li>
+                </ul>
+              </div>
+              <footer class="pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/30">
+                <div class="flex flex-col">
+                  <span class="font-mono text-body-sm text-light-on-surface-variant line-through tabular-nums">Rp 19.800.000</span>
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">Rp 17.450.000</span>
+                </div>
+                <button type="button" data-deal="Pre-Built Mini-ITX Creator (Rp 17.450.000)" class="claim-deal-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Klaim Promo</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Deal 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-tertiary">Sisa 4 slot</span>
+                  <span class="font-label text-label-sm text-success">Free Ongkir</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Paket Full Service + Repasta PTM</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Bundling Cleaning menyeluruh, repasta PTM7950, Tune-up sistem, dan Windows Debloat dalam satu pengerjaan.
+                </p>
+                <ul class="mt-gutter-xs flex flex-col gap-1 font-mono text-body-sm text-light-on-surface-variant">
+                  <li>• Hemat Rp 150.000 dari tarif normal</li>
+                  <li>• Selesai di hari yang sama</li>
+                </ul>
+              </div>
+              <footer class="pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/30">
+                <div class="flex flex-col">
+                  <span class="font-mono text-body-sm text-light-on-surface-variant line-through tabular-nums">Rp 450.000</span>
+                  <span data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">Rp 299.000</span>
+                </div>
+                <button type="button" data-deal="Paket Full Service + Repasta PTM (Rp 299.000)" class="claim-deal-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Klaim Promo</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulasi Build & Harga -->
+      <section id="simulasi" class="py-16 md:py-24 px-page-margin bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
+                Simulasi Build &amp; Harga
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant">
+                Pilih komponen atau gunakan preset kebutuhan untuk melihat estimasi biaya rakitan secara transparan.
+              </p>
+            </div>
+
+            <!-- Preset Buttons -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-preset="gaming" class="preset-btn min-h-[44px] px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary text-light-on-surface font-label text-label-md active:scale-[0.98] transition-[transform,border-color] duration-press-feedback">
+                Preset Gaming 1440p
+              </button>
+              <button type="button" data-preset="workstation" class="preset-btn min-h-[44px] px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary text-light-on-surface font-label text-label-md active:scale-[0.98] transition-[transform,border-color] duration-press-feedback">
+                Preset Workstation 3D
+              </button>
+              <button type="button" data-preset="office" class="preset-btn min-h-[44px] px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary text-light-on-surface font-label text-label-md active:scale-[0.98] transition-[transform,border-color] duration-press-feedback">
+                Preset Office B2B
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Part Selectors -->
+            <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl border border-light-outline-variant/40 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="sim-cpu" class="font-label text-label-lg text-light-on-surface">1. Processor (CPU) &amp; Motherboard</label>
+                <select id="sim-cpu" class="sim-select w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="3250000" data-watt="65">Intel Core i5-12400F + B760M (Rp 3.250.000)</option>
+                  <option value="6150000" data-watt="105" selected>AMD Ryzen 5 7600 + B650M WiFi (Rp 6.150.000)</option>
+                  <option value="9850000" data-watt="120">AMD Ryzen 7 7800X3D + B650 Tomahawk (Rp 9.850.000)</option>
+                  <option value="13400000" data-watt="170">Intel Core i7-14700K + Z790 Creator (Rp 13.400.000)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="sim-gpu" class="font-label text-label-lg text-light-on-surface">2. Kartu Grafis (GPU)</label>
+                <select id="sim-gpu" class="sim-select w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="0" data-watt="0">Integrated Graphics (Office / Admin — Rp 0)</option>
+                  <option value="4850000" data-watt="160">NVIDIA RTX 4060 8GB (Rp 4.850.000)</option>
+                  <option value="9650000" data-watt="220" selected>NVIDIA RTX 4070 Super 12GB (Rp 9.650.000)</option>
+                  <option value="14900000" data-watt="285">NVIDIA RTX 4070 Ti Super 16GB (Rp 14.900.000)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="sim-mem" class="font-label text-label-lg text-light-on-surface">3. RAM &amp; NVMe Storage</label>
+                <select id="sim-mem" class="sim-select w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="1450000" data-watt="15">16GB DDR4/DDR5 + 512GB NVMe Gen4 (Rp 1.450.000)</option>
+                  <option value="2950000" data-watt="20" selected>32GB DDR5 6000MHz + 1TB NVMe Gen4 (Rp 2.950.000)</option>
+                  <option value="5400000" data-watt="25">64GB DDR5 6000MHz + 2TB NVMe Gen4 (Rp 5.400.000)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="sim-case" class="font-label text-label-lg text-light-on-surface">4. Casing, PSU 80+ Gold &amp; Cooling</label>
+                <select id="sim-case" class="sim-select w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="1850000" data-watt="15">Compact mATX Airflow + 550W Bronze (Rp 1.850.000)</option>
+                  <option value="3100000" data-watt="25" selected>Minimalist Studio Case + 750W Gold + Tower Cooler (Rp 3.100.000)</option>
+                  <option value="4650000" data-watt="35">Anodized Aluminum / SFF + 850W Gold + AIO 240mm (Rp 4.650.000)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="sim-service" class="font-label text-label-lg text-light-on-surface">5. Paket Layanan Spekpas</label>
+                <select id="sim-service" class="sim-select w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                  <option value="350000" selected>Custom Build dari 0 + Free Konsultasi &amp; Stress Test (Rp 350.000)</option>
+                  <option value="525000">Custom Build + Overclock/Undervolt + Windows Debloat (Rp 525.000)</option>
+                  <option value="250000">Jasa Rakit Saja (Part disediakan klien — Rp 250.000)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Right: Live Summary Card -->
+            <aside class="lg:col-span-5 bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface">Ringkasan Estimasi</h3>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container font-mono text-label-sm text-light-on-surface-variant tabular-nums" id="sim-watt">Est. 370W</span>
+              </div>
+
+              <dl class="flex flex-col gap-gutter-sm border-y border-light-outline-variant/40 py-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <dt class="font-body text-body-md text-light-on-surface-variant">Subtotal Komponen</dt>
+                  <dd id="sim-parts-total" class="font-mono text-body-md text-light-on-surface tabular-nums">Rp 21.850.000</dd>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <dt class="font-body text-body-md text-light-on-surface-variant">Jasa Rakit &amp; Optimasi</dt>
+                  <dd id="sim-service-total" class="font-mono text-body-md text-light-on-surface tabular-nums">Rp 350.000</dd>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <dt class="font-body text-body-md text-success">Pengiriman (Free Ongkir)</dt>
+                  <dd class="font-mono text-body-md text-success tabular-nums">Rp 0</dd>
+                </div>
+              </dl>
+
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span class="font-title text-title-md text-light-on-surface">Estimasi Total</span>
+                <span id="sim-grand-total" class="font-mono text-headline-md text-light-primary tabular-nums">Rp 22.200.000</span>
+              </div>
+
+              <button
+                type="button"
+                id="sim-send-btn"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span class="font-label text-label-lg">Kirim Estimasi ke Konsultasi</span>
+              </button>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-center">
+                Harga estimasi dapat disesuaikan saat konsultasi gratis tanpa biaya tambahan.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery — Portofolio Hasil Rakitan -->
+      <section id="gallery" class="py-16 md:py-24 px-page-margin">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
+              Gallery Hasil Rakitan
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant">
+              Setiap unit dirakit dengan standar kabel bersih, manajemen termal terukur, dan dokumentasi foto sebelum dikirim.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container-lowest rounded-xl overflow-hidden border border-light-outline-variant/40 shadow-sm flex flex-col">
+              <img src="../../images/gallery_workstation.jpg" alt="Rakitan SFF Anodized Workstation untuk studio arsitektur" class="w-full aspect-[4/3] object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">Workstation SFF</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Studio Render Compact</h3>
+                <p class="font-mono text-body-sm text-light-on-surface-variant">Ryzen 9 7900 • RTX 4070 Ti Super • 64GB DDR5</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-xl overflow-hidden border border-light-outline-variant/40 shadow-sm flex flex-col">
+              <img src="../../images/gallery_gaming_rig.jpg" alt="Rakitan PC Gaming Matte White dengan manajemen kabel rapi" class="w-full aspect-[4/3] object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">Custom Gaming</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Monolith White 1440p</h3>
+                <p class="font-mono text-body-sm text-light-on-surface-variant">Ryzen 7 7800X3D • RTX 4070 Super • Undervolt</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-xl overflow-hidden border border-light-outline-variant/40 shadow-sm flex flex-col">
+              <img src="../../images/gallery_b2b_fleet.jpg" alt="Pengadaan 12 unit PC Workstation B2B untuk agensi kreatif" class="w-full aspect-[4/3] object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">B2B Fleet Order</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">12 Unit Agensi Kreatif</h3>
+                <p class="font-mono text-body-sm text-light-on-surface-variant">Core i5-14500 • 32GB • Windows Debloat + SLA</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimoni -->
+      <section id="testimoni" class="py-16 md:py-24 px-page-margin bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
+              Kata Klien Spekpas
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant">
+              Dipercaya kreator, gamer kompetitif, hingga tim pengadaan perusahaan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md">
+              <p class="font-body text-body-md text-light-on-surface text-pretty">
+                “Konsultasi dari nol sangat membantu. Budget 20 juta dimaksimalkan ke GPU dan airflow, suhu full load turun hampir 9 derajat setelah di-undervolt. Free ongkirnya juga aman banget.”
+              </p>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Dimas Pratama</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">3D Motion Designer • Jakarta</p>
+                </div>
+                <span class="font-mono text-label-md text-light-primary">5.0 ★</span>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md">
+              <p class="font-body text-body-md text-light-on-surface text-pretty">
+                “Pesan 8 unit workstation untuk tim editing kantor lewat layanan B2B. Semua unit datang seragam, bebas bloatware, kabel rapi, dan lengkap dengan invoice resmi.”
+              </p>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Nadia Kusuma</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Head of Ops, Ruang Visual</p>
+                </div>
+                <span class="font-mono text-label-md text-light-primary">5.0 ★</span>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md">
+              <p class="font-body text-body-md text-light-on-surface text-pretty">
+                “Ambil jasa cleaning, repasta, dan Windows debloat untuk PC lama. Proses cepat, dikasih laporan suhu sebelum dan sesudah. Rasanya seperti pakai PC baru lagi.”
+              </p>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Rafi Ramadhan</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Competitive FPS Player • Bandung</p>
+                </div>
+                <span class="font-mono text-label-md text-light-primary">5.0 ★</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-16 md:py-24 px-page-margin">
+        <div class="max-w-4xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
+              Pertanyaan yang Sering Diajukan
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant">
+              Jawaban singkat seputar proses rakit, garansi, dan pengiriman di Spekpas Komputer.
+            </p>
+          </div>
+
+          <div
+            data-component-id="accordion-group"
+            data-component-type="accordion"
+            data-component-variant="group"
+            class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/50 divide-y divide-light-outline-variant/40 overflow-hidden"
+          >
+            <details name="faq-group" class="group" open>
+              <summary class="flex items-center justify-between gap-gutter-md min-h-[56px] px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apakah konsultasi sebelum custom build benar-benar gratis?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant group-open:rotate-180 transition-transform duration-spring-enter ease-spring-enter" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Ya, 100% gratis. Anda bisa berdiskusi soal kebutuhan aplikasi, target FPS, hingga penyesuaian budget sebelum memutuskan memesan.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group">
+              <summary class="flex items-center justify-between gap-gutter-md min-h-[56px] px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bagaimana syarat mendapatkan benefit Free Ongkir?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant group-open:rotate-180 transition-transform duration-spring-enter ease-spring-enter" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Seluruh layanan rakit PC dan paket service mendapatkan gratis antar-jemput kurir internal untuk Jabodetabek, serta subsidi ongkir penuh dengan packing kayu ke seluruh Indonesia.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group">
+              <summary class="flex items-center justify-between gap-gutter-md min-h-[56px] px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Berapa lama pengerjaan rakit atau service di Spekpas?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant group-open:rotate-180 transition-transform duration-spring-enter ease-spring-enter" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Service seperti cleaning, repasta, instal ulang, dan tune-up dapat selesai di hari yang sama. Custom build dari 0 memakan waktu 1–2 hari kerja termasuk stress-test suhu dan stabilitas.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group">
+              <summary class="flex items-center justify-between gap-gutter-md min-h-[56px] px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apakah part yang dipakai bergaransi resmi dan boleh bawa part sendiri?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant group-open:rotate-180 transition-transform duration-spring-enter ease-spring-enter" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Semua komponen baru bergaransi distributor resmi Indonesia dan dus kami sertakan. Jika Anda sudah membeli part sendiri, Anda tetap bisa memilih layanan Jasa Rakit Saja.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact — Akses Langsung Konsultasi / Order -->
+      <section id="contact" class="py-16 md:py-24 px-page-margin bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
+                Mulai Konsultasi atau Order
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant">
+                Ceritakan kebutuhan PC Anda atau jadwalkan penjemputan service. Tim teknisi kami membalas cepat di jam operasional.
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/40 flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">chat</span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">WhatsApp Konsultasi Langsung</p>
+                  <p class="font-mono text-body-md text-light-on-surface-variant">+62 812-9000-4410</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary mt-0.5" aria-hidden="true">location_on</span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface">Studio Spekpas Komputer</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Jl. Kemang Timur Raya No. 28, Jakarta Selatan • Senin–Sabtu 10.00–20.00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl border border-light-outline-variant/40 shadow-sm flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-name" class="font-label text-label-md text-light-on-surface">Nama Lengkap</label>
+                <input id="contact-name" type="text" required placeholder="Contoh: Arga Wijaya" class="w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-wa" class="font-label text-label-md text-light-on-surface">Nomor WhatsApp</label>
+                <input id="contact-wa" type="tel" required placeholder="0812-xxxx-xxxx" class="w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="contact-service" class="font-label text-label-md text-light-on-surface">Kebutuhan Layanan</label>
+              <input id="contact-service" type="text" placeholder="Custom Build / Flash Deal / Service & Tuning / B2B" class="w-full min-h-[44px] rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="contact-notes" class="font-label text-label-md text-light-on-surface">Detail / Hasil Simulasi</label>
+              <textarea id="contact-notes" rows="3" placeholder="Tuliskan target budget, aplikasi utama, atau keluhan PC Anda..." class="w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-[transform,background-color] duration-press-feedback ease-press-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+              >
+                <span class="font-label text-label-lg">Kirim Permintaan Konsultasi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+              <span id="contact-status" role="status" class="font-label text-label-md text-success hidden">Permintaan diterima. Tim Spekpas akan menghubungi via WhatsApp.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant/40 py-10 px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-primary">Spekpas Komputer</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">• Rakit suka-suka, Sesuai Kebutuhan • © 2026 Free Ongkir Seluruh Layanan.</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#layanan" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Layanan</a>
+          <a href="#simulasi" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Simulasi</a>
+          <a href="#contact" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Kontak</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const formatIDR = (num) => 'Rp ' + Number(num).toLocaleString('id-ID');
+
+      // 1. Service Category Filter Tabs
+      const tabs = document.querySelectorAll('.service-tab');
+      const cards = document.querySelectorAll('.service-card');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.serviceFilter;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-light-surface-container-lowest', active);
+            t.classList.toggle('text-light-on-surface', active);
+            t.classList.toggle('shadow-sm', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      // 2. Build Simulator Logic
+      const cpuEl = document.getElementById('sim-cpu');
+      const gpuEl = document.getElementById('sim-gpu');
+      const memEl = document.getElementById('sim-mem');
+      const caseEl = document.getElementById('sim-case');
+      const svcEl = document.getElementById('sim-service');
+
+      const partsTotalEl = document.getElementById('sim-parts-total');
+      const svcTotalEl = document.getElementById('sim-service-total');
+      const grandTotalEl = document.getElementById('sim-grand-total');
+      const wattEl = document.getElementById('sim-watt');
+
+      const updateSimulator = () => {
+        const parts = Number(cpuEl.value) + Number(gpuEl.value) + Number(memEl.value) + Number(caseEl.value);
+        const svc = Number(svcEl.value);
+        const watt = [cpuEl, gpuEl, memEl, caseEl].reduce((sum, el) => {
+          const opt = el.options[el.selectedIndex];
+          return sum + Number(opt.dataset.watt || 0);
+        }, 0);
+
+        partsTotalEl.textContent = formatIDR(parts);
+        svcTotalEl.textContent = formatIDR(svc);
+        grandTotalEl.textContent = formatIDR(parts + svc);
+        wattEl.textContent = 'Est. ' + watt + 'W';
+      };
+
+      document.querySelectorAll('.sim-select').forEach((el) => {
+        el.addEventListener('change', updateSimulator);
+      });
+
+      const presets = {
+        gaming: { cpu: 2, gpu: 2, mem: 1, case: 1, svc: 1 },
+        workstation: { cpu: 3, gpu: 3, mem: 2, case: 2, svc: 0 },
+        office: { cpu: 0, gpu: 0, mem: 0, case: 0, svc: 0 }
+      };
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.preset];
+          if (!p) return;
+          cpuEl.selectedIndex = p.cpu;
+          gpuEl.selectedIndex = p.gpu;
+          memEl.selectedIndex = p.mem;
+          caseEl.selectedIndex = p.case;
+          svcEl.selectedIndex = p.svc;
+          updateSimulator();
+        });
+      });
+
+      updateSimulator();
+
+      // 3. Prefill Contact Form from Simulator, Services, or Flash Deal
+      const contactService = document.getElementById('contact-service');
+      const contactNotes = document.getElementById('contact-notes');
+      const contactSection = document.getElementById('contact');
+
+      document.getElementById('sim-send-btn').addEventListener('click', () => {
+        contactService.value = 'Custom Build (Dari Simulasi)';
+        contactNotes.value = [
+          'CPU: ' + cpuEl.options[cpuEl.selectedIndex].text,
+          'GPU: ' + gpuEl.options[gpuEl.selectedIndex].text,
+          'RAM/SSD: ' + memEl.options[memEl.selectedIndex].text,
+          'Case/PSU: ' + caseEl.options[caseEl.selectedIndex].text,
+          'Layanan: ' + svcEl.options[svcEl.selectedIndex].text,
+          'Estimasi Total: ' + grandTotalEl.textContent + ' (Free Ongkir)'
+        ].join('\n');
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.prefill-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          contactService.value = link.dataset.prefill || '';
+        });
+      });
+
+      document.querySelectorAll('.claim-deal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          contactService.value = 'Klaim Flash Deal';
+          contactNotes.value = 'Saya ingin mengklaim promo terbatas: ' + btn.dataset.deal;
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 4. Contact Form Submit Feedback
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById('contact-status');
+        statusEl.classList.remove('hidden');
+      });
+
+      // 5. Flash Deal Countdown
+      const countdownEl = document.getElementById('flash-countdown');
+      let remaining = 8 * 3600 + 42 * 60 + 19;
+      setInterval(() => {
+        if (remaining > 0) remaining -= 1;
+        const h = String(Math.floor(remaining / 3600)).padStart(2, '0');
+        const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        countdownEl.textContent = h + ':' + m + ':' + s;
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
